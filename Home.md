@@ -21,13 +21,9 @@ The Scan tab utilizes the React Native component built with Expo Camera, which e
 
 ### Dependencies
 > expo-camera: Accesses and controls the device camera.
-
 > expo-blur: Adds blur effects to modals.
-
 > react-native: Core UI components.
-
 > @/components/ThemedText, @/components/ThemedView: Custom themed components.
-
 > @/db/history: Utility for saving scanned items to local history.
 
 ### Functions
@@ -42,43 +38,29 @@ toGTIN13(barcode: string): string
 
 fetchFoodDetailsByBarcode(barcode: string): Promise<void>
 > Calls the backend API to retrieve food_id using the scanned barcode.
-
 > Uses the food_id to retrieve detailed product information.
-
 > Extracts allergen data and compares it against a hardcoded user profile (Milk, Egg, Peanuts).
-
 > Saves the result to local history using saveToHistory.
 
 ### State Variables
 > facing: Sets camera direction (default: 'back').
-
 > permission: Camera permission status.
-
 > scanned: Boolean flag to prevent duplicate scans.
-
 > scannedData: The GTIN-13-formatted barcode string.
-
 > foodDetails: Object containing product information.
-
 > loadingDetails: Indicates whether the data is loading.
-
 > modalVisible: Controls visibility of the food details modal.
 
 ### Barcode Scanning Logic
 > handleBarcodeScanned
-> > Triggered when a supported barcode is detected.
-
-> > Converts UPC-E to UPC-A if necessary.
-
-> > Converts to GTIN-13 format.
-
-> > Fetches food details and sets relevant state variables.
-
-> > Displays results in a modal.
+> * Triggered when a supported barcode is detected.
+> * Converts UPC-E to UPC-A if necessary.
+> * Converts to GTIN-13 format.
+> * Fetches food details and sets relevant state variables.
+> * Displays results in a modal.
 
 ### Permissions
 > Uses useCameraPermissions from expo-camera.
-
 > If permission is not granted, the UI prompts the user to grant access.
 
 ### Modal Behavior
@@ -107,16 +89,12 @@ The saveToHistory function logs:
 
 ### Error Handling
 > Errors during API calls are logged to the console.
-
 > If no data is found, the modal displays fallback messages (e.g. "No food data found").
 
 ### UI Overview
 > CameraView: Fills the screen to scan barcodes.
-
 > Scan Box Overlay: White bordered rectangle guiding user placement of barcode.
-
 > Modal: Shows product name, brand, allergen tags, and scan-again option.
-
 > Themed Components: Used for styling consistency with the app’s visual system.
 
 ## History:
