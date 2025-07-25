@@ -2,18 +2,52 @@ Welcome to the FrontRow-Capstone wiki!
 
 ## Settings:
 ## Search:
+File: `../frontend/app/(tabs)/search.tsx`
 
-The Search Page of NibbleWise is where most of the RESTful API calls to fatsecretPlatform are made. 
+Dependencies: 
+>* `../db/customFoods.ts`
+>* `../frontend/app/create-custom-entry.tsx`
+>* `../frontend/app/custom-entries-list.tsx`
 
-Through `GET` and `POST` requests with OAuth 2.0 security practices, we're able to query fatsecret's functions with parameters to retrieve a product's food data. 
+The Search Page of NibbleWise is where most of the RESTful API calls to fatsecretPlatform are made. Every button that needs fatsecret data will call API endpoints found in backend/index.js that will contact fatsecret's own API endpoints for food data.
 
-To begin searching for a product, the first function we must query is `food.find_id_for_barcode`, with a 13-digit number that's usually displayed under the barcode of a food product. This will retrieve the `food_id` parameter that we will use for the next function.
+Through `GET` and `POST` requests with OAuth 2.0 security practices, we're able to query the following fatsecret's functions with parameters to retrieve a product's food data. 
 
-`food.get.v4` will take in the `food_id` parameter and look up the product within fatsecret's own database and return a JSON list of the product's name, its brand, and the url link to fatsecret's own website to view the entry. Because fatsecret was generous enough to provide us a "Premier Free" tier of their service, we're able to make this query with additional boolean (true or false) parameters to retrieve ADDITIONAL food data, such as serving size recommendations, allergen information, and pictures that were taken of the product.
+### index.js
+To begin searching for a product, the first api endpoint we must call is  we must query is `/lookup-food-id`, which will call fatsecret's own `food.find_id_for_barcode`, with a 13-digit number as a paraemter, which is usually displayed under the barcode of a physical food product. This will retrieve the `food_id` parameter that we will use for the next function.
 
-NOTE: As users of fatsecret's services, we are unable to directly store all of this information for a period exceeding 24 hours; to prevent scummy behavior such as copying all of fatsecret's database and posing it as our own work. As such, the only data we're allowed to store indefinitely is the `food_id`.
+Our api endpoint `/food-details` will call the fatsecret function `food.get.v4` with the `food_id` parameter and look up the product within fatsecret's own database and return a JSON list of the product's name, its brand, and the url link to fatsecret's own website to view the entry. Because fatsecret was generous enough to provide us a "Premier Free" tier of their service, we're able to make this query with additional boolean (true or false) parameters to retrieve ADDITIONAL food data, such as serving size recommendations, allergen information, and pictures that were taken of the product.
 
-Finally, we can call the
+NOTE: As users of fatsecret's services, we are unable to directly store all of this information for a period exceeding 24 hours; to prevent behavior against their TOS such as copying all of fatsecret's database and posing it as our own work. As such, the only data we're allowed to store indefinitely is the `food_id`.
+
+Finally, our API endpoint called `/autocomplete` will call the `foods.autocomplete.v2` function with a string parameter of a term we'd like to query the fatsecret database with. This will output the food details of products found in fatsecret's database in JSON format.
+
+### customFoods.ts
+In addition to fatsecret's database, NibbleWise supports adding custom entries to the app's own database. Using 'SQLite` we've created this database in `../db/customFoods.ts`, a TypeScript file that defines the table with the following columns:
+>* ID
+>* food_name
+>* barcode
+>* allergens
+>* timestamp 
+
+The database is imported from the `customFoods.ts` file and is then called in `frontend/app/(tabs)/search.tsx` for local instanciation and reference. 
+
+Notable functions that will be called as needed are: `deleteCustomEntry` which upon supplying the id number of entry, deletes it from the databasem and finally `searchCustomEntries` which when given a string as a parameter, queries the database for matching strings. If given nothing, it returns the entire database.
+
+
+### create-custom-entry.tsx & custom-entries-list.tsx
+Both of these files are standard React Native files that contain functions that buttons in `../frontend/app/(tabs)/search.tsx` call for the purpose of displaying, storing, editing, and deleting entries within the database defined in `customFoods.ts`
+
+NOTE: In `create-custom-entry.tsx` we are currently relying on a short key-value dictionary to display optional allergens, dietary restrictions, and intolerances. This should be expanded in later sprints to provide further options and possibly user-submitted entries.
+
+In `custom-entries-list.tsx`, this file contains buttons that call table operations in `customFoods.ts`.
+
+### search.tsx
+All of this cumulates in a function called `fetchSuggestions` at the top of `frontend/app/(tabs/search.tsx`, where the `foods.autocomplete.v2` function queries data from fatsecret's database, and calls `searchCustomEntries` using the SQLite table operations defined in `customFoods.ts` to find entries that match the query. Both sources return comma separated entries of food products and the food product's nurtitional data, and are displayed as a scrollable list.
+
+After selecting 'View' on a displayed entry, the entry is then saved to the History database. 
+
+The `Create Custom Entry` and `View Custom Entry` buttons are always displayed at the bottom of the search page, below the scrollable list of searched entries. 
 
 ## Scan:
 
