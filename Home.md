@@ -28,19 +28,19 @@ The Scan tab utilizes the React Native component built with Expo Camera, which e
 
 ### Functions
 > convertUPCEtoUPCA(upce: string): string
-> > Converts an 8-digit UPC-E barcode into its equivalent 12-digit UPC-A format.
+> * Converts an 8-digit UPC-E barcode into its equivalent 12-digit UPC-A format.
 
 > calculateCheckDigit(upc: string): string
-> > Computes the check digit for an 11-digit UPC-A string using standard UPC-A calculation.
+> * Computes the check digit for an 11-digit UPC-A string using standard UPC-A calculation.
 
 > toGTIN13(barcode: string): string
-> > Pads a given barcode to a 13-digit GTIN-13 format by prefixing zeros.
+> * Pads a given barcode to a 13-digit GTIN-13 format by prefixing zeros.
 
 > fetchFoodDetailsByBarcode(barcode: string): Promise<void>
-> > * Calls the backend API to retrieve food_id using the scanned barcode.
-> > * Uses the food_id to retrieve detailed product information.
-> > * Extracts allergen data and compares it against a hardcoded user profile (Milk, Egg, Peanuts).
-> > * Saves the result to local history using saveToHistory.
+> * Calls the backend API to retrieve food_id using the scanned barcode.
+> * Uses the food_id to retrieve detailed product information.
+> * Extracts allergen data and compares it against a hardcoded user profile (Milk, Egg, Peanuts).
+> * Saves the result to local history using saveToHistory.
 
 ### State Variables
 > * facing: Sets camera direction (default: 'back').
