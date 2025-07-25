@@ -157,11 +157,12 @@ Displays previously scanned food items by retrieving them from the local databas
 > * harmful: list of entries with a non-empty match
 > * notHarmful: list of entries with no match or an empty string
 
-* Calls getHistory() to fetch all entries
-* Uses useFocusEffect with useCallback to trigger loadHistory() each time the screen is focused.
-* loadHistory() fetches data from getHistory()
-* Filters results into harmfulEntries and safeEntries
-* Updates state with setHarmful() and setNotHarmful()
+### History Load Logic
+> * Calls getHistory() to fetch all entries
+> * Uses useFocusEffect with useCallback to trigger loadHistory() each time the screen is focused.
+> * loadHistory() fetches data from getHistory()
+> * Filters results into harmfulEntries and safeEntries
+> * Updates state with setHarmful() and setNotHarmful()
 
 ### Render Logic
 > * Each entry is displayed with:
