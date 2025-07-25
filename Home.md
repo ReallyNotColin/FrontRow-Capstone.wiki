@@ -23,7 +23,7 @@ NOTE: As users of fatsecret's services, we are unable to directly store all of t
 Finally, our API endpoint called `/autocomplete` will call the `foods.autocomplete.v2` function with a string parameter of a term we'd like to query the fatsecret database with. This will output the food details of products found in fatsecret's database in JSON format.
 
 ### customFoods.ts
-In addition to fatsecret's database, NibbleWise supports adding custom entries to the app's own database. Using 'SQLite` we've created this database in `../db/customFoods.ts`, a TypeScript file that defines the table with the following columns:
+In addition to fatsecret's database, NibbleWise supports adding custom entries to the app's own database. Using `SQLite` we've created this database in `../db/customFoods.ts`, a TypeScript file that defines the table with the following columns:
 >* ID
 >* food_name
 >* barcode
