@@ -213,3 +213,80 @@ Displays previously scanned food items by retrieving them from the local databas
 > * Placeholder/fallback text styled with emptyText
 
 ## Profiles:
+
+### Profile Screen
+Displays the current profiles that the user has created including both singular profiles and group profiles, displaying the allergens recorded for the user on individuals and the members for the groups
+
+### Filename: `Profile.tsx`
+
+### State Variables
+
+> * profileName/groupName: Current name for new/editing profile          
+> * selectedAllergens: Allergens selected for a profile              
+> * savedProfiles: Profiles from storage            
+> * groupName: Name for the new group profile                
+> * groupMembers: Selected profiles in group                    
+> * groupProfiles: Groups and their member names                 
+> * modalVisible: Various flags to control modal visibility     
+> * moveMenu: Animated transitions for UI feedback
+
+### Individual Profile Management
+> * saveProfile() 
+  Saves or updates an individual profile in AsyncStorage.
+
+> * loadProfiles() 
+  Loads all stored profiles into local state.
+
+> * handleDeleteProfile(name) 
+  Removes a profile by its name.
+
+> * handleEditProfile(profile)
+  Prepares a profile for editing by setting form fields.
+
+### Group Profile Management
+
+> * handleSaveGroup()  
+  Saves a new group and its selected member profiles.
+
+> * loadGroupProfiles() 
+  Loads group names and members from AsyncStorage.
+
+> * handleDeleteGroup(name) 
+  Deletes a specific group and updates the state.
+
+### Modal Interaction
+
+> * handleTagPress() 
+  Triggers animated allergen selection menu.
+
+> * Modals used for 
+> * Selecting between Individual or Group profile  
+> * Entering profile name  
+> * Selecting allergen tags  
+> * Creating a group with profile checkboxes 
+
+### Filename: `Profile.tsx`
+
+### Profile Storage Methods
+> * getAllProfileData(): Promise<Record<string, string[]>>
+> * Get all profiles and their associated allergen options.
+
+> * saveProfile(profileName: string, options: string[]): Promise<void>
+> * Save or overwrite a profile and its allergen list.
+
+> * getProfiles(profileName: string): Promise<string[]>
+> * Retrieve the allergen list for a single profile.
+
+> * addProfile(profileName: string, newOption: string): Promise<void>
+> * Append a new allergen option to a profile.
+
+> * updateProfile(profileName: string, oldOption: string, newOption: string): Promise<void>
+> * Replace an existing allergen in a profile with a new one.
+
+> * deleteProfile(profileName: string, optionToDelete: string): Promise<void>
+> * Remove a single allergen from a profile.
+
+> * clearProfile(profileName: string): Promise<void>
+> * Delete an entire profile.
+
+> * getAllProfileNames(): Promise<string[]>
