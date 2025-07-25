@@ -9,7 +9,7 @@ Dependencies:
 >* `../frontend/app/create-custom-entry.tsx`
 >* `../frontend/app/custom-entries-list.tsx`
 
-The Search Page of NibbleWise is where most of the RESTful API calls to fatsecretPlatform are made. Every button that needs fatsecret data will call API endpoints found in backend/index.js that will contact fatsecret's own API endpoints for food data.
+The Search Page of NibbleWise is where most of the RESTful API calls to fatsecretPlatform are made. Every button that needs fatsecret data will call API endpoints found in `../backend/index.js` that will contact fatsecret's own API endpoints for food data.
 
 Through `GET` and `POST` requests with OAuth 2.0 security practices, we're able to query the following fatsecret's functions with parameters to retrieve a product's food data. 
 
