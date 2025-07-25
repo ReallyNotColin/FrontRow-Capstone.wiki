@@ -98,4 +98,83 @@ The Scan tab utilizes the React Native component built with Expo Camera, which e
 > * Themed Components: Used for styling consistency with the app’s visual system.
 
 ## History:
+
+### History Database(@/db/history)
+This manages persistent storage for scanned food history using SQLite via the expo-sqlite package. It includes functions to initialize the database, insert records, retrieve, delete, and clear scan history.
+
+### Dependencies
+> expo-sqlite: Provides a lightweight SQLite wrapper for local storage on mobile.
+
+### Initialization
+> initDB(): Promise<void>
+> * Initializes the SQLite database and creates a history table.
+
+### Table schema:
+> id: INTEGER PRIMARY KEY AUTOINCREMENT
+> food_name: TEXT UNIQUE
+> allergens: TEXT
+> match: TEXT
+> timestamp: INTEGER (milliseconds since epoch)
+
+### Saving Data
+> saveToHistory(foodName: string, allergens: string, match: string): Promise<void>
+> * Inserts a record into the history table.
+
+> If a duplicate food_name exists, the insert is skipped.
+
+### Retrieving Data
+> getHistory(): Promise<Array<any>>
+> * Fetches all rows in the history table ordered by most recent (timestamp DESC).
+
+> Returns an array of row objects with:
+> * id
+> * food_name
+> * allergens
+> * match
+> * timestamp
+
+### Deleting Data
+> deleteHistoryItem(id: number): Promise<void>
+> * Deletes a single history record by its id.
+
+### Clearing All History
+> clearHistory(): Promise<void>
+> * Deletes all entries from the history table.
+
+Notes:
+* This module assumes that initDB() is called before using any other function.
+
+***
+### History Screen
+Displays previously scanned food items by retrieving them from the local database using getHistory(). Items are split into two lists based on whether a match string (indicating allergens) is present.
+
+### Dependencies
+> * @react-navigation/native: for useFocusEffect
+> * @/db/history: local database access
+> * @/components/ThemedView and ThemedText: for consistent theme support
+
+### State Variables
+> * harmful: list of entries with a non-empty match
+> * notHarmful: list of entries with no match or an empty string
+
+* Calls getHistory() to fetch all entries
+* Uses useFocusEffect with useCallback to trigger loadHistory() each time the screen is focused.
+* loadHistory() fetches data from getHistory()
+* Filters results into harmfulEntries and safeEntries
+* Updates state with setHarmful() and setNotHarmful()
+
+### Render Logic
+> * Each entry is displayed with:
+> * item.food_name
+> * item.allergens (or "None")
+> * item.match (or "None")
+
+> * If either list is empty, fallback text is shown (e.g., "No harmful foods found").
+
+### Styling
+> * ScrollView container with padding and section headers
+> * entry boxes with border, white background, and rounded corners
+> * Section headers styled with sectionHeader
+> * Placeholder/fallback text styled with emptyText
+
 ## Profiles:
