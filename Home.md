@@ -1,6 +1,8 @@
 Welcome to the FrontRow-Capstone wiki!
 
 ## Settings:
+
+
 ## Search:
 File: `../frontend/app/(tabs)/search.tsx`
 
@@ -8,22 +10,71 @@ Dependencies:
 >* `../db/customFoods.ts`
 >* `../frontend/app/create-custom-entry.tsx`
 >* `../frontend/app/custom-entries-list.tsx`
+>* `@/db/firebaseConfig";`
 
-The Search Page of NibbleWise is where most of the RESTful API calls to fatsecretPlatform are made. Every button that needs fatsecret data will call API endpoints found in `../backend/index.js` that will contact fatsecret's own API endpoints for food data.
+### _Sprint 3 Changes_
+As of SPRINT 3 (07/30/25-08/12/25) the Search page, search.tsx, no longer relies on on the fatsecret API to retrieve food data. Unfortunately, fatsecret is not able to reliably provide product information that would be crucial for all users' health concerns beyond that of common allergens.
 
-Through `GET` and `POST` requests with OAuth 2.0 security practices, we're able to query the following fatsecret's functions with parameters to retrieve a product's food data. 
+In response, we're left to create a database ourselves that will contain products with their full food data information listed. 
+Rather than querying a third-party database, we (Mars) have created a database of food product items ourselves in the form of a google sheet at https://docs.google.com/spreadsheets/d/1tenydwnCIAhRNvfWM_FE7ZEpmtIzBVaU-nY02tT7b14/edit?usp=sharing. This google sheet contains columns for each products commercial name, their brand owners, their EAN-13 barcode, and most importantly, strings of their ingredients and allergen information/intolerances/dietary restrictions. 
 
-### index.js
-To begin searching for a product, the first api endpoint we must call is  we must query is `/lookup-food-id`, which will call fatsecret's own `food.find_id_for_barcode`, with a 13-digit number as a paraemter, which is usually displayed under the barcode of a physical food product. This will retrieve the `food_id` parameter that we will use for the next function.
+Additionally, we (kyle & mars) have created a database on firebase that is a direct copy of the contents of the google sheet.
 
-Our api endpoint `/food-details` will call the fatsecret function `food.get.v4` with the `food_id` parameter and look up the product within fatsecret's own database and return a JSON list of the product's name, its brand, and the url link to fatsecret's own website to view the entry. Because fatsecret was generous enough to provide us a "Premier Free" tier of their service, we're able to make this query with additional boolean (true or false) parameters to retrieve ADDITIONAL food data, such as serving size recommendations, allergen information, and pictures that were taken of the product.
+Going forward, we'll be demo-ing our app NibbleWise with definisble data to include common products found in US stores that could affect many users' specific needs. 
 
-NOTE: As users of fatsecret's services, we are unable to directly store all of this information for a period exceeding 24 hours; to prevent behavior against their TOS such as copying all of fatsecret's database and posing it as our own work. As such, the only data we're allowed to store indefinitely is the `food_id`.
+Despite changes, the search.tsx works relatively the same to previous versions: 
 
-Finally, our API endpoint called `/autocomplete` will call the `foods.autocomplete.v2` function with a string parameter of a term we'd like to query the fatsecret database with. This will output the food details of products found in fatsecret's database in JSON format.
+### search.tsx 
+The AutocompleteScreen() function loads the search page of our application with a textbar, a button to create custom entries, and a button to view custom entries.
+
+For the textbar, the user inputs a string longer than two characters. Upon typing more than two characters, a debounce function is called to limit the number of calls sent to both Firebase and the Custom database found at `@/db/customFoods.ts`
+
+See here: 
+`
+  const fetchSuggestions = async (text) => {
+    if (text.length < 2) return;
+    try {
+      await ensureAnonAuth(); 
+
+      const searchText = text.toLowerCase();
+      const firestoreQuery = query(
+        collection(db, "Products"),     
+        where("name_lower", ">=", searchText),
+        where("name_lower", "<=", searchText + "\uf8ff")
+      );
+
+      const firestoreSnapshot = await getDocs(firestoreQuery);
+      const firestoreResults = firestoreSnapshot.docs.map(doc => {
+        const d = doc.data();
+        return {
+          name: d.food_name,     
+          barcode: d.barcode,
+          brand_name: d.brand_name,
+          warning: d.warning,    
+          source: 'firebase',
+        };
+      });
+
+      const customResults = await searchCustomEntries(text);
+      console.log(customResults);
+
+      // SPRINT 3: Updated custom entry mapping to match firestore's fields
+      const customFormatted = customResults.map(entry => ({
+        name: entry.food_name,
+        barcode: entry.barcode,              
+        brand_name: entry.brand_name ?? '',  
+        warning: entry.allergens ?? '',      
+        source: 'custom' as const,
+      }));
+
+      setCombinedSuggestions([...customFormatted, ...firestoreResults]);
+    } catch (err) {
+      console.error('Firestore fetch error:', err);
+    }
+  };
 
 ### customFoods.ts
-In addition to fatsecret's database, NibbleWise supports adding custom entries to the app's own database. Using `SQLite` we've created this database in `../db/customFoods.ts`, a TypeScript file that defines the table with the following columns:
+In addition to the Firebase database, NibbleWise supports adding custom entries to the app's own database. Using `SQLite` we've created this database in `../db/customFoods.ts`, a TypeScript file that defines the table with the following columns:
 >* ID
 >* food_name
 >* barcode
@@ -34,7 +85,6 @@ The database is imported from the `customFoods.ts` file and is then called in `f
 
 Notable functions that will be called as needed are: `deleteCustomEntry` which upon supplying the id number of entry, deletes it from the databasem and finally `searchCustomEntries` which when given a string as a parameter, queries the database for matching strings. If given nothing, it returns the entire database.
 
-
 ### create-custom-entry.tsx & custom-entries-list.tsx
 Both of these files are standard React Native files that contain functions that buttons in `../frontend/app/(tabs)/search.tsx` call for the purpose of displaying, storing, editing, and deleting entries within the database defined in `customFoods.ts`
 
@@ -42,12 +92,20 @@ NOTE: In `create-custom-entry.tsx` we are currently relying on a short key-value
 
 In `custom-entries-list.tsx`, this file contains buttons that call table operations in `customFoods.ts`.
 
-### search.tsx
-All of this cumulates in a function called `fetchSuggestions` at the top of `frontend/app/(tabs/search.tsx`, where the `foods.autocomplete.v2` function queries data from fatsecret's database, and calls `searchCustomEntries` using the SQLite table operations defined in `customFoods.ts` to find entries that match the query. Both sources return comma separated entries of food products and the food product's nurtitional data, and are displayed as a scrollable list.
+AS OF SPRINT 3 (7/30/25 - 08/12/25) `create-custom-entry.tsx` contains logic in the form of helper functions at the top of the file to store a custom product's barcode as in EAN-13 format _**regardless of its type **_(EAN-13, UPC-A, UPC-E). 
 
-After selecting 'View' on a displayed entry, the entry is then saved to the History database. 
+### EAN-13, AKA GTIN-13:
+ Previously used in our fatsecret API calls, this is the 13-digit international standard of products' barcodes. Its format is the following 
+`[3 digit prefix for product type] [variable digit company prefix] [item reference prefix] [1 check digit]` 
 
-The `Create Custom Entry` and `View Custom Entry` buttons are always displayed at the bottom of the search page, below the scrollable list of searched entries. 
+### UPC-A, AKA GTIN-12:
+A new 12-digit barcode type for NibbleWise custom entries, the UPC-A barcode is the standard between American and Canadian products. Its format is the following: 
+`[ 1 digit prefix for product type/category][5 digit manufacturer number][5 digit product number][1 check digit] `
+
+### UPC-E: 
+A new 8-or-6-digit barcode type for NibbleWise custom entries. Its format is the following: 
+`[0 or 1, referred to as the Number System (NS)][ 6 data digts][1 check digit]`
+
 
 ## Scan:
 
