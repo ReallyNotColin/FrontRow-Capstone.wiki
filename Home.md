@@ -373,28 +373,30 @@ Displays the current profiles that the user has created including both singular 
 > * Selecting allergen tags  
 > * Creating a group with profile checkboxes 
 
-### Filename: `Profile.tsx`
+### Filename: `Profile.ts`
 
-### Profile Storage Methods
-> * getAllProfileData(): Promise<Record<string, string[]>>
-> * Get all profiles and their associated allergen options.
+File containing all relevant helper functions to save personal/group/pet profiles and communicate with the firebase database to store and load those profiles on the profile page
 
-> * saveProfile(profileName: string, options: string[]): Promise<void>
-> * Save or overwrite a profile and its allergen list.
+### Profile Helper functions
 
-> * getProfiles(profileName: string): Promise<string[]>
-> * Retrieve the allergen list for a single profile.
+> * saveProfileFS(name: string, allergens: string[], intolerances: string[], dietary: string[])
+> * saveGroupProfile(groupName: string, members: string[])
+> * savePetProfile(name: string, petType: string, allergens: string[], intolerances: string[], dietary: string[])
 
-> * addProfile(profileName: string, newOption: string): Promise<void>
-> * Append a new allergen option to a profile.
+These three functions handle the saving and creation of new profiles to the user's account, taking in relevant fields based on the type of profile. The functions are also used when editing the profile after its creation
 
-> * updateProfile(profileName: string, oldOption: string, newOption: string): Promise<void>
-> * Replace an existing allergen in a profile with a new one.
+If the profile is being created and not edited the function will create a document on firebase and link the document to the account, if one already exists then the current user's profiles will be search by the name of the edited profile, then edit that profile and save any changes made
 
-> * deleteProfile(profileName: string, optionToDelete: string): Promise<void>
-> * Remove a single allergen from a profile.
+> * deleteProfileFS(name: string)
+> * deleteGroupProfile(groupName: string)
+> * deletePetProfile(name: string)
 
-> * clearProfile(profileName: string): Promise<void>
-> * Delete an entire profile.
+These functions work to delete the profiles from the firebase and the user's account, taking the input of the profile's name then searching the account for that name, once found the profile is removed from the database and the app
 
-> * getAllProfileNames(): Promise<string[]>
+> * onProfiles(cb: (rows: ProfileDoc[]) => void): Unsubscribe
+> * onGroups(cb: (groups: Record<string, string[]>) => void): Unsubscribe
+> * onPetProfiles(cb: (rows: PetProfileDoc[]) => void): Unsubscribe
+
+This set of functions works to facilitate subscriptions to the firebase allowing for realtime updates to the app once changes are made rather than needed to refresh the page for changes to take effect 
+
+The functions are run once the page is opened and while it remains open taking snapshots of the firebase to monitor for changes then replicating them on the app when they occur
