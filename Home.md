@@ -1,6 +1,26 @@
 Welcome to the FrontRow-Capstone wiki!
 
 ## Settings:
+This page currently allows users to change UI preferences such as a theme, font size, and sign out. 
+
+File: `../frontend/app/(tabs)/search.tsx`
+
+Dependencies: 
+> * @/components/ThemedText, @/components/ThemedView, @/components/ThemedColor: Custom themed components.
+> * Dropdown from react-native-input-select: For text size dropdown
+> * @/auth/AuthProvider: For sign out
+
+const { isDarkMode, setIsDarkMode, colors } = useThemedColor();
+> * Used to toggle between dark and light modes
+
+const { fontSize, setFontSize } = useFontSize();
+> * Used to change font size
+> * Font size can be toggled between small, medium, and large 
+> > * Refer to textSizeOptions 
+
+UI:
+> * Text size and theme colors are pulled from ThemedColor.tsx, ThemedColor.tsx, and ThemedView.tsx
+> * Must use the <ThemedView>, <ThemedText> to pull from files.
 
 
 ## Search:
