@@ -20,7 +20,7 @@ const { fontSize, setFontSize } = useFontSize();
 
 ### UI:
 > * Text size and theme colors are pulled from ThemedColor.tsx, ThemedColor.tsx, and ThemedView.tsx
-> * Must use the <ThemedView>, <ThemedText> to pull from files.
+> * Must use the ThemedView, ThemedText tags to pull from files.
 
 
 ## Search:
