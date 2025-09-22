@@ -32,6 +32,33 @@ Dependencies:
 >* `../frontend/app/custom-entries-list.tsx`
 >* `@/db/firebaseConfig";`
 
+### _Sprint 4 Changes_ 
+
+
+### Search Algorithm Enhancements
+
+We significantly expanded the product search logic to work entirely within the **Firebase Spark plan limits**. The main changes included:  
+
+1. **Advanced String Matching Without Server Upgrades**  
+   - Integrated multiple **string similarity algorithms** (via dynamic programming `dp` and tokenization) directly into the frontend.  
+   - Added **Damerau–Levenshtein** distance, **Jaro–Winkler** similarity, and a **token-level Monge–Elkan** approach.  
+   - These algorithms enable approximate matches (e.g., partial brand names, typos, substring matches) without requiring Firestore full-text search or paid extensions.  
+
+2. **Static & Dynamic Tag Filtering**  
+   - Introduced **static tags** (e.g., *Peanut*, *Soy*) as toggleable filters for quick allergen-based searches.  
+   - Built a **dynamic filter sub-menu** allowing users to enter custom tags, applied across both *ingredients* and *warning* fields.  
+   - This makes searching by allergens or specific ingredients fast and flexible.  
+
+3. **Drafted UI for Product Details**  
+   - Search results now use a **structured card layout** with placeholders for product images, brand name, and additional details.  
+   - Expanded product panels display warnings, ingredients, and other metadata for improved clarity.  
+
+4. **Added option to search via barcode**
+    - Works for both UPC-A, and UPC-E formats, in the event the product has changed barcodes, which is indicative of ingredient changes. 
+
+Together, these updates make the search both **smarter** and **more user-friendly**, while keeping everything fully client-side and compatible with the Spark plan.
+
+
 ### _Sprint 3 Changes_
 As of SPRINT 3 (07/30/25-08/12/25) the Search page, search.tsx, no longer relies on on the fatsecret API to retrieve food data. Unfortunately, fatsecret is not able to reliably provide product information that would be crucial for all users' health concerns beyond that of common allergens.
 
