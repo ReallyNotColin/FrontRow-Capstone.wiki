@@ -230,17 +230,23 @@ Results **temporarily **saves scans in a new table to show the user recent scans
 > * Allergens that match the user profile
 
 ### Reset Flow
-> resetScanner() resets all state and re-enables scanning.
+> resetScanner() resets all states and re-enables scanning.
+> scanAnother() resets all states except for setSelectedProfile and re-enables scanning. This prevents the choose profile modal from showing up in between every scan until after the user exits the results page.
 
 ### Error Handling
 > * Errors during API calls are logged to the console.
 > * If no data is found, the modal displays fallback messages (e.g. "No food data found").
 
+### View Details Logic
+> * fetchProductDetails() - Pulls the details of a selected product from the Products collection. If not located there, it will check the PetProducts collection instead. If a product is found, then the details will be set with setSelectedFoodDetails.
+> * When the "View Details" button is pressed (located in renderEntry()) modal will pop up.
+> * Modal calls selectedFoodDetails to pull the (image), product title, brand name, barcode, ingredients, and warnings. These are then displayed to the user.
+
 ### UI Overview
 > * CameraView: Fills the screen to scan barcodes.
 > * Scan Box Overlay: White bordered rectangle guiding user placement of barcode.
 > * Scanned Modal: Shows product name, brand, allergen tags, done, and scan-again option. The Done button will route to the results page. 
-> * Profile Picker Modal: Shows all profiles that have been created by user so the user can choose who to scan for. _(Currently only functional for individual profiles and not groups or pets)_
+> * Profile Picker Modal: Shows all profiles (person or pet) and groups that have been created by the user so the user can choose who to scan for.
 > * Themed Components: Used for styling consistency with the app’s visual system.
 
 ## History:
