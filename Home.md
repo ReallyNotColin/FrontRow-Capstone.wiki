@@ -316,7 +316,7 @@ Displays previously scanned food items by retrieving them from the local databas
 ### View Details Logic
 > * fetchProductDetails() - Pulls the details of a selected product from the Products collection. If not located there, it will check the PetProducts collection instead. If a product is found, then the details will be set with setSelectedFoodDetails.
 > * When the "View Details" button is pressed (located in renderEntry()) modal will pop up.
-> *Modal calls selectedFoodDetails to pull the (image), product title, brand name, barcode, ingredients, and warnings. These are then displayed to the user.
+> * Modal calls selectedFoodDetails to pull the (image), product title, brand name, barcode, ingredients, and warnings. These are then displayed to the user.
 
 ### Styling
 > * ScrollView container with padding and section headers
