@@ -277,7 +277,6 @@ This manages persistent storage for scanned food history using Firebase. It incl
 > * foodName
 > * warnings
 > * matched
-> * createdAt
 
 ### Deleting Data
 > deleteHistory()
@@ -304,7 +303,7 @@ Displays previously scanned food items by retrieving them from the local databas
 > * Calls onHistory() to fetch all entries
 > * Uses useFocusEffect with useCallback to trigger onHistory() each time the screen is focused.
 > * Filters results into harmfulEntries and safeEntries
-> * Updates state with setHarmful() and setNotHarmful()
+> * Updates state with setHarmful() and setNotHarmful() 
 
 ### Render Logic
 > * Each entry is displayed with:
@@ -313,6 +312,11 @@ Displays previously scanned food items by retrieving them from the local databas
 > * item.matched (or "None")
 
 > * If either list is empty, fallback text is shown (e.g., "No harmful foods found").
+
+### View Details Logic
+> * fetchProductDetails() - Pulls the details of a selected product from the Products collection. If not located there, it will check the PetProducts collection instead. If a product is found, then the details will be set with setSelectedFoodDetails.
+> * When the "View Details" button is pressed (located in renderEntry()) modal will pop up.
+> *Modal calls selectedFoodDetails to pull the (image), product title, brand name, barcode, ingredients, and warnings. These are then displayed to the user.
 
 ### Styling
 > * ScrollView container with padding and section headers
@@ -323,7 +327,7 @@ Displays previously scanned food items by retrieving them from the local databas
 ## Profiles:
 
 ### Profile Screen
-Displays the current profiles that the user has created including both singular profiles and group profiles, displaying the allergens recorded for the user on individuals and the members for the groups
+Displays the current profiles that the user has created, including both singular profiles and group profiles, displaying the allergens recorded for the user on individuals and the members for the groups
 
 ### Filename: `Profile.tsx`
 
