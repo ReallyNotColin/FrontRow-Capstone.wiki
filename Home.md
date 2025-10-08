@@ -3,7 +3,11 @@ Welcome to the FrontRow-Capstone wiki!
 ## Settings:
 This page currently allows users to change UI preferences such as a theme, font size, and sign out. 
 
-File: `../frontend/app/(tabs)/search.tsx`
+File: `../frontend/app/(tabs)/settings.tsx`
+
+### Sprint 5: (09/24/25 - 10/07/25)
+- Added "Enable Multi-Factor Authentication (MFA)" button to provide the user an enhanced security experience. 
+- Modified AuthProvider.tsx to enable the user to use TOTP apps like Google Authenticator for future sign-ins.
 
 ### Dependencies: 
 > * @/components/ThemedText, @/components/ThemedView, @/components/ThemedColor: Custom themed components.
@@ -22,6 +26,7 @@ const { fontSize, setFontSize } = useFontSize();
 > * Text size and theme colors are pulled from ThemedColor.tsx, ThemedColor.tsx, and ThemedView.tsx
 > * Must use the ThemedView, ThemedText tags to pull from files.
 
+***
 
 ## Search:
 File: `../frontend/app/(tabs)/search.tsx`
@@ -32,44 +37,22 @@ Dependencies:
 >* `../frontend/app/custom-entries-list.tsx`
 >* `@/db/firebaseConfig";`
 
-### _Sprint 4 Changes_ 
+### Sprint 5 (09/24/25 - 10/07/25)
+- Added a "Can't Find Product" button to allow the user to submit tickets containing custom food product information for NibbleWise developers to approve to append to their database. 
+- Added the ability to scan, as well as choose photos, to auto-fill the details of the custom food product. 
+- WIP: OCR is not performing optimally.
 
+Sprint 5 elevated our project to Firebase's Blaze plan, giving us access to TOTP methods with Goodle Cloud services, as well as OCR capability using Cloud Vision API.
 
-### Search Algorithm Enhancements
+### Sprint 4: (09/08/25 - 09/22/25) 
+- Added static/dynamic tags to allow the user to filter NibbleWise's database according to the selected tags.
+- Added the ability to search via barcode (GTIN, UPC-A/E).
+- Added multiple string comparison algorithms (Damerau-Levenshtein, Jaro-Winkler, Monge-Elkan) to allow semi-successful string search and comparison with the Firebase Spark Plan.
+- Added draft of product details upon clicking "View" on a product's card. 
 
-We significantly expanded the product search logic to work entirely within the **Firebase Spark plan limits**. The main changes included:  
-
-1. **Advanced String Matching Without Server Upgrades**  
-   - Integrated multiple **string similarity algorithms** (via dynamic programming `dp` and tokenization) directly into the frontend.  
-   - Added **Damerau–Levenshtein** distance, **Jaro–Winkler** similarity, and a **token-level Monge–Elkan** approach.  
-   - These algorithms enable approximate matches (e.g., partial brand names, typos, substring matches) without requiring Firestore full-text search or paid extensions.  
-
-2. **Static & Dynamic Tag Filtering**  
-   - Introduced **static tags** (e.g., *Peanut*, *Soy*) as toggleable filters for quick allergen-based searches.  
-   - Built a **dynamic filter sub-menu** allowing users to enter custom tags, applied across both *ingredients* and *warning* fields.  
-   - This makes searching by allergens or specific ingredients fast and flexible.  
-
-3. **Drafted UI for Product Details**  
-   - Search results now use a **structured card layout** with placeholders for product images, brand name, and additional details.  
-   - Expanded product panels display warnings, ingredients, and other metadata for improved clarity.  
-
-4. **Added option to search via barcode**
-    - Works for both UPC-A, and UPC-E formats, in the event the product has changed barcodes, which is indicative of ingredient changes. 
-
-Together, these updates make the search both **smarter** and **more user-friendly**, while keeping everything fully client-side and compatible with the Spark plan.
-
-
-### _Sprint 3 Changes_
-As of SPRINT 3 (07/30/25-08/12/25) the Search page, search.tsx, no longer relies on on the fatsecret API to retrieve food data. Unfortunately, fatsecret is not able to reliably provide product information that would be crucial for all users' health concerns beyond that of common allergens.
-
-In response, we're left to create a database ourselves that will contain products with their full food data information listed. 
-Rather than querying a third-party database, we (Mars) have created a database of food product items ourselves in the form of a google sheet at https://docs.google.com/spreadsheets/d/1tenydwnCIAhRNvfWM_FE7ZEpmtIzBVaU-nY02tT7b14/edit?usp=sharing. This google sheet contains columns for each products commercial name, their brand owners, their EAN-13 barcode, and most importantly, strings of their ingredients and allergen information/intolerances/dietary restrictions. 
-
-Additionally, we (kyle & mars) have created a database on firebase that is a direct copy of the contents of the google sheet.
-
-Going forward, we'll be demo-ing our app NibbleWise with definisble data to include common products found in US stores that could affect many users' specific needs. 
-
-Despite changes, the search.tsx works relatively the same to previous versions: 
+### Sprint 3: (07/30/25 - 08/12/25)
+- Removed fatsecret API calls completely. 
+- Created API calls to new, independently-owned Firestore database. 
 
 ### search.tsx 
 The AutocompleteScreen() function loads the search page of our application with a textbar, a button to create custom entries, and a button to view custom entries.
