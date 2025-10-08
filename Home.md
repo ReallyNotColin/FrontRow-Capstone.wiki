@@ -1,7 +1,7 @@
 Welcome to the FrontRow-Capstone wiki!
 
 ## Settings:
-This page currently allows users to change UI preferences such as a theme, font size, and sign out. 
+This page currently displays a user's email that is attached to the account and also allows users to change UI preferences such as a theme, font size, change password, and sign out. 
 
 File: `../frontend/app/(tabs)/settings.tsx`
 
@@ -13,6 +13,7 @@ File: `../frontend/app/(tabs)/settings.tsx`
 > * @/components/ThemedText, @/components/ThemedView, @/components/ThemedColor: Custom themed components.
 > * Dropdown from react-native-input-select: For text size dropdown
 > * @/auth/AuthProvider: For sign out
+> * firebase/auth: for updating password
 
 const { isDarkMode, setIsDarkMode, colors } = useThemedColor();
 > * Used to toggle between dark and light modes
@@ -21,6 +22,13 @@ const { fontSize, setFontSize } = useFontSize();
 > * Used to change font size
 > * Font size can be toggled between small, medium, and large 
 > > * Refer to textSizeOptions 
+
+fetchUser:
+> * Pulls user information from a document inside the "users" collection in Firebase. 
+
+handlePasswordChange:
+> * Reauthenticates the user to allow password change
+> * Updates the password using updatePassword from firebase/auth
 
 ### UI:
 > * Text size and theme colors are pulled from ThemedColor.tsx, ThemedColor.tsx, and ThemedView.tsx
