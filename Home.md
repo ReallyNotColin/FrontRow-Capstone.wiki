@@ -45,6 +45,73 @@ Dependencies:
 >* `../frontend/app/custom-entries-list.tsx`
 >* `@/db/firebaseConfig";`
 
+### Sprint 6: 
+
+Sprint 6 introduces the late feature of Optical Character Recognition (OCR) scanning using the mobile phone's camera OR an image from the mobile phone's gallery. To get this to work, we utilized the Blaze Plan of our Firebase app and received an API key to enable Google's Vision AI. Upon receiving an image in either base64 or uri format, the Google Vision quickly scans the text. In our `create-ticket.tsx` file, we have string manipulations to scan the output for keywords, including dietary information, ingredients, and nutrition facts. To get this feature to work on a mobile device, we must install firebase's emulators, build them, run them on the computer's LAN IP, add an environment variable containing the LAN IP, and then scan the app with a phone that is on the same wi-fi network. 
+
+What's notable about the emualtors is that in root/firebase.json, you'll find that we are running two emulators: functions and firestore. Each run on their own ports, but both route to the computer's LAN IPv4 address, which seemlessly tie in to emulators or physical devices running the Expo Go application. 
+
+Here's a brief look at how the output of a scanned image is separated between associated `fields` and `raw text`: 
+
+`// root/frontend/app/create-ticket.tsx
+
+      //...contained in CreateTicketScreen() 
+
+      // Hydrate fields onto the form
+      if (fields.food_name) setFoodName(fields.food_name);
+      if (fields.brand_name) setBrandName(fields.brand_name);
+      if (fields.barcode) setBarcode(fields.barcode);
+      if (fields.serving) setServing(fields.serving);
+      if (fields.serving_amount) setServingAmount(fields.serving_amount);
+      if (fields.ingredients) setIngredients(fields.ingredients);
+      if (fields.warning) setWarning(fields.warning);
+
+      if (fields.calories) setCalories(fields.calories);
+      if (fields.fat) setFat(fields.fat);
+      if (fields.saturated_fat) setSaturatedFat(fields.saturated_fat);
+      if (fields.trans_fat) setTransFat(fields.trans_fat);
+      if (fields.monounsaturated_fat) setMonoFat(fields.monounsaturated_fat);
+      if (fields.polyunsaturated_fat) setPolyFat(fields.polyunsaturated_fat);
+      if (fields.cholesterol) setCholesterol(fields.cholesterol);
+      if (fields.sodium) setSodium(fields.sodium);
+      if (fields.carbohydrate) setCarb(fields.carbohydrate);
+      if (fields.sugar) setSugar(fields.sugar);
+      if (fields.added_sugars) setAddedSugars(fields.added_sugars);
+      if (fields.fiber) setFiber(fields.fiber);
+      if (fields.protein) setProtein(fields.protein);
+      if (fields.potassium) setPotassium(fields.potassium);
+      if (fields.calcium) setCalcium(fields.calcium);
+      if (fields.iron) setIron(fields.iron);
+      if (fields.vitamin_d) setVitaminD(fields.vitamin_d);
+
+      // Open debug modal so you can inspect the full payload
+      setLastScan({ rawText, fields });
+`
+Here's a checklist for running the app on a mobile device. Please note that you'll be using multiple terminals: 
+
+1. Build the emulators in root/backend/functions/
+`npm i`
+`npm build` 
+2. Run the emulators in root/
+`firebase emulators:start --project nibblewise-78537 --config .\firebase.json`
+3. Run the app in root/frontend
+`// Get your computer's LAN IP address, and make sure both the computer AND the mobile device are on the same wi-fi`
+`$env:EXPO_PUBLIC_EMULATOR_HOST="do-ipconfig-in-powershell-to-get-ip4-address-and-paste-it-here"`
+`npx expo start `
+
+4. After running the app, if you wish to close the emulators:
+// Cancel the emulators with Ctrl+C
+// After closing, the ports the emulators will likely still be up. Find the Proccess ID (PID) that's still listening on the ports that the emulators ran on and then kill them 
+
+// Example: the firestore emulator runs on port 8080, run this command to find the PID 
+// you will see something like this: 
+// TCP    0.0.0.0:8080           0.0.0.0:0              LISTENING       31832 <-- This is the PID 
+netstat -ano | findstr :8080        
+
+// kill the zombie process 
+taskkill /PID 31832 /F 
+
+
 ### Sprint 5 (09/24/25 - 10/07/25)
 - Added a "Can't Find Product" button to allow the user to submit tickets containing custom food product information for NibbleWise developers to approve to append to their database. 
 - Added the ability to scan, as well as choose photos, to auto-fill the details of the custom food product. 
