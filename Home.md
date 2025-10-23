@@ -89,23 +89,28 @@ Here's a brief look at how the output of a scanned image is separated between as
 `
 Here's a checklist for running the app on a mobile device. Please note that you'll be using multiple terminals: 
 
-0. Install the firebase tools, the install the functions and firestore emulators; 
+0. In the root directory of FrontRow-Capstone, install the firebase tools. This installs the functions and firestore emulators; 
 `npm install -g firebase-tools`
 
-1. Build the emulators in root/backend/functions/
+1. Change directories so the current directory is in FrontRow-Capstone/backend/functions/
+Once in the directory, install of the needed packages/modules/libraries, then build the emulators. A prompt may come up that asks which emulators you'll want to install and the firestore and functions emulators should be selected by default. 
+NOTE: later on, if you receive a package/module/library error, it's likely that a required packge isn't installed locally on your machine and you'll have to install that specific package/module/library here in backend/functions. 
+ 
 `npm i`
-`npm build` 
+`npm run build` 
 
 2. Run the emulators in root/
 // you might have to run this command with an addiitonal flag: --only functions,firestore if you have more firebase emulators install
 `firebase emulators:start --project nibblewise-78537 --config .\firebase.json`
 
-3. Now that the emulators are running, Launch the app in root/frontend
-`// Get your computer's LAN IP address, and make sure both the computer AND the mobile device are on the same wi-fi`
+3. Now that the emulators are running, open a new terminal in Frontend-Capstone
+To get the app to work on your phone, you'll need to retrieve your computer's LAN IP address, and make sure both the computer AND the mobile device are on the same wi-fi. On a windows device, run the command 'ip-config' and choose the ipv4 address under the Wireless LAN adapter Wi-Fi. 
+Finally, run the following commands: add the ipv4 as an environment variable with this specific name, then launch the app using the final command shown below. You can launch the app using the Expo-Go version, not the Dev-Build version unless you need something only on the build version. 
 `$env:EXPO_PUBLIC_EMULATOR_HOST="do-ipconfig-in-powershell-to-get-ip4-address-and-paste-it-here"`
 `npx expo start `
 
-4. After running the app, if you wish to close the emulators:
+
+4. After running the app, you can close the emulators with the following commands.
 // Cancel the emulators with Ctrl+C
 // After closing, the ports the emulators will likely still be up. Find the Proccess ID (PID) that's still listening on the ports that the emulators ran on and then kill them 
 
